@@ -9,6 +9,7 @@ The user knows Java but has never done TDD. All test output is real Maven output
 **Claude (kickoff):**
 
 Goal: `DurationParser.parse("1h30m")` returns `5400`, with clear exceptions for bad input.
+
 Mode: TDD with JUnit 5 and Maven. It's a pure method (text in, number out), the easiest kind of code to test.
 
 Style: Guided (say "pair" to write some of the code yourself)

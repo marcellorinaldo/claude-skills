@@ -13,16 +13,17 @@ Build software in rounds so that, by the end, the user understands how and why t
 - **Every round ends working**, so it is safe to stop or change direction at any checkpoint. Execute the code and show the real output, trimmed to the relevant lines. Never claim something passes without running it; if you can't run it, follow "When you can't run code".
 - **Stop after every round and wait for the user.** This pause is what separates this skill from just writing the code.
 - **Ask with a question tool** (AskUserQuestion in Claude Code, ask_user_input in claude.ai) when one is available and the choices fit its limits on questions and options; otherwise ask in one short line of text. This applies to every question below.
+- **Never stage or commit.** Only read git state (`status`, `diff`, `log`). The user reviews, stages and commits each round, so every commit is one they have seen.
 
 ## Kickoff
  
 Before writing any production code:
 
 1. **Understand the goal.** What should exist when we are done? If the request is vague, grill the user with the [grilling](./../grilling/SKILL.md) skill.
-2. **Survey the terrain.** Read the relevant code and find how tests run ([test-runners](resources/test-runners.md) has detection hints and commands per language); in a new project, pick a minimal setup. Look for guidelines (CONTRIBUTING.md, the README, other markdown at the repo root) and implicit conventions in the code, and follow them in every round. Find out early whether you can run tests: run a test once (in a new project, the Round 1 skeleton tells you).
+2. **Survey the terrain.** Read the relevant code and find how tests run ([test-runners](resources/test-runners.md) has detection hints and commands per language); in a new project, pick a minimal setup. Look for guidelines (CONTRIBUTING.md, the README, other markdown at the repo root) and implicit conventions in the code, and follow them in every round. Find out early whether you can run tests: run a test once (in a new project, the Round 1 skeleton tells you). Check `git log` for the commit message convention.
 3. **Gauge the user's experience** from how they write, or ask once (new to the language, new to this library, or experienced and interested in the design). It sets how much you explain.
 4. **Pick the mode**, TDD or verify (see below), with a one-line reason.
-5. **Propose a roadmap**: of usually 4 to 8 rounds, each building on the last. Beyond about 10, group them into milestones and detail only the first. Round 1 is a walking skeleton: the project runs and one trivial test passes, including setting up a test runner if there is none
+5. **Propose a roadmap**: of usually 4 to 8 rounds, each building on the last. Beyond about 10, group them into milestones and detail only the first. Round 1 is a walking skeleton: the project runs and one trivial test passes, including setting up a test runner if there is none.
 6. **Offer an interaction style** once:
    - **Guided** (default): you write and explain the code.
    - **Pair**: you write the failing test and the user writes the code, or the reverse. Run their code against the tests before reviewing it, kindly and specifically; if it differs from what you would write, say whether both are fine or what each trades off.
@@ -54,7 +55,8 @@ Before the first round, read [example-session](resources/example-session.md) to 
 3. **Green**: write the minimum code to pass. Later features wait for their own tests, and a naive version is fine. Run the whole suite so the user sees earlier rounds still work. If something fails unexpectedly, show it, explain the cause and fix it; it is a learning moment, not something to hide. Walk through the important lines, not every line.
 4. **Refactor**, only if something is worth improving: change it, rerun, say what and why. Otherwise, one line: "Nothing worth changing yet."
 5. **Recap**: what now exists and how it connects to earlier rounds (a one-line call flow or tiny diagram helps). Name the key idea if there is a real one. Show progress (see [example-session](resources/example-session.md) for reference).
-6. **Checkpoint**: offer to continue to Round N+1 (named), ask about this round, try it yourself (a small concrete exercise), or change the plan.
+6. **Commit**: propose a commit message
+7. **Checkpoint**: offer to continue to Round N+1 (named), ask about this round, try it yourself (a small concrete exercise), or change the plan.
 
 When a round introduces a genuine concept, ask the user to predict a result before you run it (a return value, a failure message). Not every round; it gets tedious.
 
