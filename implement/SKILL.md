@@ -42,12 +42,17 @@ Example:
 
 ```
 Goal: DurationParser.parse("1h30m") returns 5400, with clear errors for bad input.
+
 In scope: units h, m, s, alone or combined; errors for bad input.
+
 Out of scope (backlog): days, decimals like "1.5h".
+
 Mode: TDD with JUnit 5 (a pure function, the easiest kind of code to test)
+
 Style: Guided (say "pair" to write some of the code yourself)
 
 Roadmap
+
 1. Skeleton: Maven with JUnit 5, one trivial passing test
 2. Single unit: "45s", "2m", "1h"
 3. Combined units: "1h30m"
@@ -92,9 +97,11 @@ Example:
 
 ````
 ## Round 2/4: Single unit
+
 "45s" → 45, "2m" → 120, "1h" → 3600.
 
 ### Red
+
 ```java
 @ParameterizedTest
 @CsvSource({"45s, 45", "2m, 120", "1h, 3600"})
@@ -102,13 +109,16 @@ void singleUnit(String text, long expected) {
     assertEquals(expected, DurationParser.parse(text));
 }
 ```
+
 ```
 DurationParserTest.singleUnit:19 expected: <45> but was: <0>
 Tests run: 4, Failures: 3, Errors: 0, Skipped: 0
 ```
+
 `@ParameterizedTest` runs the method once per row, so one method gives three cases. They fail for the right reason: `parse` still returns 0.
 
 ### Green
+
 ```java
 private static final Map<Character, Long> UNIT_SECONDS =
         Map.of('s', 1L, 'm', 60L, 'h', 3600L);
@@ -119,17 +129,37 @@ public static long parse(String text) {
     return Long.parseLong(number) * UNIT_SECONDS.get(unit);
 }
 ```
+
 ```
 Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
 ```
+
 The last character is the unit; the map converts it, so a new unit is one entry, not a new `if`.
 
-Recap: parse → split off the unit → look it up → multiply
-Progress: [x] 1 Skeleton · [x] 2 Single unit · [ ] 3 Combined · [ ] 4 Invalid
-Backlog: + parse("-5s") returns -5 (parseLong accepts a sign)
-Commit: Parse a single h/m/s unit into seconds
+### Recap
 
-Next: Round 3, combined units. Continue, ask something, or try writing the test yourself?
+parse → split off the unit → look it up → multiply
+
+Commit message:
+
+```
+Parse a single h/m/s unit into seconds
+```
+
+### Progress
+
+1. [x] Skeleton
+2. [x] Single unit
+3. [ ] Combined
+4. [ ] Invalid
+
+### Backlog
+
+- (+ added) parse("-5s") returns -5 (parseLong accepts a sign)
+
+### Next
+
+Round 3, combined units. Continue, ask something, or try writing the test yourself?
 ````
 
 ## TDD or verify
