@@ -136,9 +136,9 @@ Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
 
 The last character is the unit; the map converts it, so a new unit is one entry, not a new `if`.
 
-### Recap
+### Proposed commit
 
-parse → split off the unit → look it up → multiply
+Description: parse → split off the unit → look it up → multiply
 
 Commit message:
 
@@ -148,10 +148,10 @@ Parse a single h/m/s unit into seconds
 
 ### Progress
 
-1. [x] Skeleton
-2. [x] Single unit
-3. [ ] Combined
-4. [ ] Invalid
+- [x] 1. Skeleton
+- [x] 2. Single unit
+- [ ] 3. Combined
+- [ ] 4. Invalid
 
 ### Backlog
 
